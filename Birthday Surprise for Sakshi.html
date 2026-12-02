@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe5ef">
+  <title>A Little Birthday Surprise for Sakshi 💗</title>
+  <style>
+    :root {
+      --pink: #ff6f9f;
+      --rose: #e84a82;
+      --deep: #8f315e;
+      --cream: #fff9f6;
+      --ink: #59394b;
+      --lavender: #d77be8;
+      --gold: #f6b93b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 24%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
+        radial-gradient(circle at 48% 72%, rgba(255,255,255,0.7) 0 1.5px, transparent 2.5px),
+        linear-gradient(135deg, #ffe6f0 0%, #fff4e8 50%, #f5e6ff 100%);
+      background-size: 130px 130px, 170px 170px, 110px 110px, cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 48px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Glowing Orbs */
+    .glow {
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+      animation: pulseGlow 8s ease-in-out infinite alternate;
+    }
+    .g1 { background: #ff94bc; top: -110px; left: -90px; }
+    .g2 { background: #d5a5ff; bottom: -110px; right: -80px; animation-delay: 2s; }
+    .g3 { background: #ffd1a9; top: 45%; left: 55%; width: 220px; height: 220px; opacity: 0.25; }
+
+    @keyframes pulseGlow {
+      from { transform: scale(1) translate(0, 0); }
+      to { transform: scale(1.15) translate(15px, -15px); }
+    }
+
+    /* Floating Background Petals */
+    .ambient-float {
+      position: fixed;
+      bottom: -30px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.38; }
+      85% { opacity: 0.38; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Main Container Card */
+    .card {
+      width: min(100%, 840px);
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-radius: 32px;
+      padding: clamp(24px, 5vw, 48px);
+      box-shadow: 0 26px 75px rgba(143, 49, 94, 0.14);
+      backdrop-filter: blur(14px);
+      transition: all 0.5s ease;
+    }
+
+    .entry-shell {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .topline {
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font: 700 11px Arial, sans-serif;
+    }
+
+    h1 {
+      color: var(--deep);
+      font-size: clamp(2.1rem, 6.5vw, 3.5rem);
+      line-height: 1.08;
+      margin: 12px 0 12px;
+    }
+
+    .subtitle {
+      font: 15px/1.6 Arial, sans-serif;
+      color: #8a6878;
+      margin: 0 auto 24px;
+      max-width: 430px;
+    }
+
+    /* Entry Teaser Mini-Polaroids */
+    .teaser-strip {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 24px;
+      perspective: 800px;
+    }
+
+    .mini-polaroid {
+      width: 68px;
+      height: 82px;
+      background: #fff;
+      padding: 5px 5px 16px;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(143, 49, 94, 0.15);
+      transition: transform 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-polaroid:nth-child(1) { transform: rotate(-9deg) translateY(4px); }
+    .mini-polaroid:nth-child(2) { transform: rotate(3deg) translateY(-4px); width: 76px; height: 90px; z-index: 2; }
+    .mini-polaroid:nth-child(3) { transform: rotate(-4deg) translateY(2px); }
+    .mini-polaroid:nth-child(4) { transform: rotate(8deg) translateY(5px); }
+
+    .mini-polaroid:hover {
+      transform: scale(1.15) rotate(0deg) translateY(-6px);
+      z-index: 5;
+    }
+
+    .mini-polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 3px;
+      display: block;
+    }
+
+    /* Form Styling */
+    label {
+      display: block;
+      text-align: left;
+      margin: 16px 0 7px;
+      font: 700 12px Arial, sans-serif;
+      letter-spacing: 0.8px;
+      color: #9b5473;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      width: 100%;
+      border: 1.5px solid #f2c9d9;
+      border-radius: 15px;
+      padding: 14px 16px;
+      font: 16px Arial, sans-serif;
+      color: var(--ink);
+      background: #fffafd;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px #ffdfeb;
+    }
+
+    .btn-primary {
+      border: 0;
+      border-radius: 999px;
+      padding: 16px 28px;
+      margin-top: 22px;
+      width: 100%;
+      background: linear-gradient(100deg, #ff78a5, #d77be8);
+      color: white;
+      font: 700 15px Arial, sans-serif;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(220, 105, 159, 0.28);
+      transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 16px 32px rgba(220, 105, 159, 0.35);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .hint {
+      margin-top: 16px;
+      color: #b28a9d;
+      font: 12px Arial, sans-serif;
+    }
+
+    /* ================= SURPRISE VIEW ================= */
+    #surprise {
+      display: none;
+      animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .date-note {
+      font: 600 13px Arial, sans-serif;
+      color: #b17893;
+      margin: 8px 0 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .wish-title {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      margin: 8px 0 16px;
+      color: var(--deep);
+      line-height: 1.12;
+    }
+
+    /* Interactive Birthday Cake with Blowable Candle */
+    .cake-stage {
+      margin: 10px auto 26px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255, 240, 246, 0.7), rgba(255, 249, 246, 0.9));
+      border: 1px dashed #f3bfd4;
+      border-radius: 24px;
+      max-width: 380px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+    }
+
+    .cake-stage:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255, 111, 159, 0.14);
+    }
+
+    .cake-graphic {
+      position: relative;
+      display: inline-block;
+      margin-top: 18px;
+    }
+
+    .candle {
+      width: 12px;
+      height: 34px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff78a5 5px, #ff78a5 10px);
+      border-radius: 4px;
+      margin: 0 auto -4px;
+      position: relative;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+
+    .flame {
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(circle at 50% 70%, #fff7b2 0%, #ffb703 55%, #fb5607 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      position: absolute;
+      top: -24px;
+      left: -2px;
+      box-shadow: 0 0 16px #ffb703, 0 0 30px rgba(255, 183, 3, 0.6);
+      animation: flicker 0.9s infinite alternate ease-in-out;
+      transform-origin: bottom center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.blown-out {
+      opacity: 0;
+      transform: scale(0.1) translateY(-10px);
+      animation: none;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -28px;
+      left: 2px;
+      font-size: 16px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .smoke.active {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.08, 0.95) rotate(2deg); }
+      100% { transform: scale(0.96, 1.06) rotate(-1deg); }
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-32px) scale(1.4); }
+    }
+
+    .cake-emoji {
+      font-size: 56px;
+      line-height: 1;
+      display: block;
+      filter: drop-shadow(0 8px 10px rgba(243, 195, 213, 0.8));
+    }
+
+    .candle-prompt {
+      font: 600 12.5px Arial, sans-serif;
+      color: #a64e79;
+      margin-top: 8px;
+    }
+
+    /* Section Dividers */
+    .section-header {
+      margin: 34px 0 18px;
+      text-align: center;
+    }
+
+    .section-header span {
+      display: inline-block;
+      background: #fff0f6;
+      color: var(--rose);
+      font: 700 11px Arial, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid #f7d2e2;
+    }
+
+    .section-header h3 {
+      color: var(--deep);
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      margin: 10px 0 4px;
+    }
+
+    .section-header p {
+      font: 14px Arial, sans-serif;
+      color: #8f6b7c;
+      margin: 0;
+    }
+
+    /* ================= HERO COUPLE / SPOTLIGHT COLLAGE ================= */
+    .spotlight-banner {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 24px 0 10px;
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(255, 242, 248, 0.85), rgba(247, 236, 255, 0.85));
+      border-radius: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: inset 0 2px 12px rgba(255, 255, 255, 0.8);
+    }
+
+    .spot-card {
+      background: #fff;
+      padding: 8px 8px 24px;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(143, 49, 94, 0.13);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      position: relative;
+    }
+
+    .spot-card.left { transform: rotate(-3.5deg); }
+    .spot-card.center {
+      transform: scale(1.04);
+      z-index: 2;
+      border: 2px solid #ffe0ec;
+    }
+    .spot-card.right { transform: rotate(3.5deg); }
+
+    .spot-card:hover {
+      transform: scale(1.07) rotate(0deg) translateY(-4px);
+      z-index: 4;
+      box-shadow: 0 18px 36px rgba(143, 49, 94, 0.22);
+    }
+
+    .spot-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fceef5;
+      position: relative;
+    }
+
+    .spot-frame img,
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .spot-caption {
+      font: italic 13px Georgia, serif;
+      color: #8f315e;
+      margin-top: 8px;
+    }
+
+    /* ================= LOVE LETTER ENVELOPE ================= */
+    .letter-wrapper {
+      margin: 26px auto;
+      text-align: left;
+      position: relative;
+    }
+
+    .love-letter {
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          #fffdfb 0px,
+          #fffdfb 31px,
+          #f8e6ee 32px
+        );
+      border: 1px solid #f4cedd;
+      border-radius: 22px;
+      padding: clamp(22px, 4.5vw, 36px);
+      box-shadow: 0 14px 36px rgba(143, 49, 94, 0.09);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .love-letter::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 28px;
+      width: 2px;
+      height: 100%;
+      background: rgba(255, 111, 159, 0.22);
+    }
+
+    .wax-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ff6f9f, #c93b76);
+      color: #fff;
+      font: 700 11px Arial, sans-serif;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 14px rgba(201, 59, 118, 0.28);
+      margin-bottom: 14px;
+    }
+
+    .wish {
+      font: 16px/2.0 Arial, sans-serif;
+      color: #69495c;
+      margin: 0;
+      padding-left: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wish strong {
+      color: #bd4f80;
+      background: rgba(255, 226, 238, 0.55);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .signature {
+      color: #a64e79;
+      font-size: 22px;
+      font-style: italic;
+      margin-top: 20px;
+      padding-left: 14px;
+      text-align: right;
+    }
+
+    /* ================= SCRAPBOOK POLAROID GALLERY ================= */
+    .gallery-toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pill-btn {
+      background: #fff0f6;
+      color: #9e426d;
+      border: 1px solid #f5cde0;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font: 600 12px Arial, sans-serif;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover, .pill-btn.active {
+      background: linear-gradient(100deg, #ff78a5, #d77be8);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(220, 105, 159, 0.22);
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 20px;
+      margin-top: 10px;
+      padding: 6px;
+    }
+
+    .polaroid-card {
+      background: #ffffff;
+      padding: 10px 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 12px 26px rgba(110, 40, 74, 0.12);
+      border: 1px solid #fdf0f5;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .polaroid-card:nth-child(odd) { transform: rotate(-1.8deg); }
+    .polaroid-card:nth-child(even) { transform: rotate(1.8deg); }
+    .polaroid-card:nth-child(3n) { transform: rotate(-1deg); }
+
+    .polaroid-card:hover {
+      transform: translateY(-6px) scale(1.03) rotate(0deg);
+      box-shadow: 0 20px 38px rgba(143, 49, 94, 0.2);
+      z-index: 3;
+    }
+
+    /* Decorative Washi Tape */
+    .washi-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 58px;
+      height: 18px;
+      background: rgba(255, 168, 201, 0.55);
+      border-left: 1px dashed rgba(255,255,255,0.7);
+      border-right: 1px dashed rgba(255,255,255,0.7);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .polaroid-card:nth-child(even) .washi-tape {
+      background: rgba(213, 165, 255, 0.52);
+      transform: translateX(-50%) rotate(3deg);
+    }
+
+    .polaroid-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #fcf1f6;
+      position: relative;
+    }
+
+    .rotate-mini-btn {
+      position: absolute;
+      bottom: 7px;
+      right: 7px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--deep);
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.16);
+      z-index: 3;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .rotate-mini-btn:hover {
+      background: #fff;
+      transform: scale(1.12);
+    }
+
+    .polaroid-meta {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .polaroid-caption {
+      font: italic 14px Georgia, serif;
+      color: var(--deep);
+      margin: 0 0 3px;
+    }
+
+    .polaroid-tag {
+      font: 11px Arial, sans-serif;
+      color: #b47c96;
+      letter-spacing: 0.4px;
+    }
+
+    /* ================= INTERACTIVE REASON CARDS ================= */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0 26px;
+    }
+
+    .reason-pill {
+      background: linear-gradient(145deg, #fff, #fff4f9);
+      border: 1px solid #f6d3e3;
+      border-radius: 18px;
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+    }
+
+    .reason-pill:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 111, 159, 0.14);
+    }
+
+    .reason-pill.revealed {
+      background: linear-gradient(135deg, #ff78a5, #d77be8);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .reason-icon {
+      font-size: 22px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .reason-text {
+      font: 600 12.5px/1.4 Arial, sans-serif;
+    }
+
+    /* Bottom Controls */
+    .hearts {
+      color: #f08ab0;
+      letter-spacing: 9px;
+      font-size: 18px;
+      margin-top: 24px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .btn-secondary {
+      background: #fff0f6;
+      color: #a64e79;
+      box-shadow: none;
+      border: 1px solid #f6d4e2;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font: 700 14px Arial, sans-serif;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #ffe3ef;
+      transform: translateY(-1px);
+    }
+
+    /* ================= LIGHTBOX MODAL ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 16, 32, 0.86);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      background: #fff;
+      border-radius: 24px;
+      padding: 16px 16px 22px;
+      width: min(100%, 440px);
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .lightbox-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #23111b;
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .lightbox-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.35s ease;
+    }
+
+    .lightbox-caption {
+      font: italic 18px Georgia, serif;
+      color: var(--deep);
+      margin: 14px 0 4px;
+    }
+
+    .lightbox-sub {
+      font: 13px Arial, sans-serif;
+      color: #8f6b7c;
+      margin: 0 0 14px;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lb-btn {
+      border: 1px solid #f2c9d9;
+      background: #fff5f9;
+      color: var(--deep);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font: 700 12.5px Arial, sans-serif;
+      cursor: pointer;
+    }
+
+    .lb-btn:hover {
+      background: #ffe3ef;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font: 700 18px Arial, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -24px;
+      z-index: 40;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fall {
+      to { transform: translateY(112vh) rotate(680deg); opacity: 0.12; }
+    }
+
+    @media (max-width: 640px) {
+      .spotlight-banner {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .spot-card.left, .spot-card.center, .spot-card.right {
+        transform: none;
+        max-width: 280px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .polaroid-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="glow g3"></div>
+
+  <main class="card">
+    <!-- ================= STEP 1: ENTRY FORM ================= -->
+    <section id="formView" class="entry-shell">
+      <div class="topline">A tiny surprise, made with care</div>
+      <h1>Birthday Magic</h1>
+      <p class="subtitle">A little page, a little sparkle, a few of my favourite memories with you, and a whole lot of birthday love. First, tell me who we're celebrating!</p>
+
+      <!-- Teaser Mini Polaroids Preview -->
+      <div class="teaser-strip" aria-hidden="true">
+        <div class="mini-polaroid">
+          <img src="9011.jpg" alt="Memory 1" style="transform: rotate(-90deg) scale(1.25);">
+        </div>
+        <div class="mini-polaroid">
+          <img src="9018.jpg" alt="Memory 2" style="transform: rotate(-90deg) scale(1.25);">
+        </div>
+        <div class="mini-polaroid">
+          <img src="9016.jpg" alt="Memory 3">
+        </div>
+        <div class="mini-polaroid">
+          <img src="9014.jpg" alt="Memory 4">
+        </div>
+      </div>
+
+      <form id="birthdayForm">
+        <label for="personName">HER NAME</label>
+        <input id="personName" name="personName" type="text" value="Sakshi" maxlength="35" placeholder="Enter her name" required>
+
+        <label for="birthday">HER BIRTHDAY</label>
+        <input id="birthday" name="birthday" type="date" required>
+
+        <button class="btn-primary" type="submit">Open your birthday surprise ✨</button>
+      </form>
+      <p class="hint">P.S. Every photo and word inside was put together just for you ♡</p>
+    </section>
+
+    <!-- ================= STEP 2: SURPRISE REVEAL ================= -->
+    <section id="surprise" aria-live="polite">
+      <div class="topline">Today is all about you</div>
+      <p class="date-note" id="dateNote"></p>
+      <h2 class="wish-title">Happy Birthday, <span id="shownName">Sakshi</span>! 💗</h2>
+
+      <!-- Interactive Candle Blow-Out Cake -->
+      <div class="cake-stage" id="cakeStage" role="button" tabindex="0" aria-label="Tap to make a wish and blow out the birthday candle">
+        <div class="cake-graphic">
+          <div class="candle">
+            <div class="flame" id="candleFlame"></div>
+            <div class="smoke" id="candleSmoke">💨✨</div>
+          </div>
+          <span class="cake-emoji">🎂</span>
+        </div>
+        <div class="candle-prompt" id="candlePrompt">Close your eyes, make a wish & tap the candle to blow it out ✨</div>
+      </div>
+
+      <!-- Spotlight Trio (Special Couple & Eyes Moments) -->
+      <div class="spotlight-banner">
+        <div class="spot-card left" data-photo-index="5">
+          <div class="spot-frame">
+            <img src="9016.jpg" alt="Our eyes side by side">
+          </div>
+          <div class="spot-caption">Eyes that say everything 💗</div>
+        </div>
+
+        <div class="spot-card center" data-photo-index="7">
+          <div class="spot-frame">
+            <img src="9018.jpg" alt="Together with butterflies" style="transform: rotate(-90deg) scale(1.22);">
+          </div>
+          <div class="spot-caption">My favourite place to be 🦋</div>
+        </div>
+
+        <div class="spot-card right" data-photo-index="6">
+          <div class="spot-frame">
+            <img src="9017.jpg" alt="Warmest embrace" style="transform: rotate(-90deg) scale(1.22);">
+          </div>
+          <div class="spot-caption">Safe &amp; warm with you ♡</div>
+        </div>
+      </div>
+
+      <!-- Handwritten-Style Heartfelt Love Letter -->
+      <div class="section-header">
+        <span>From My Heart To Yours</span>
+        <h3>A Note For Baby Don</h3>
+      </div>
+
+      <div class="letter-wrapper">
+        <article class="love-letter">
+          <div class="wax-seal">💌 Sealed With Love</div>
+          <p class="wish" id="wishText"></p>
+          <div class="signature">Forever cheering for you, with lots of love ♡</div>
+        </article>
+      </div>
+
+      <!-- Interactive Little Reasons Grid -->
+      <div class="section-header">
+        <span>Tap Each Card</span>
+        <h3>Little Things I Adore About You</h3>
+      </div>
+      <div class="reasons-grid" id="reasonsGrid">
+        <div class="reason-pill" data-reveal="The way your smile instantly fixes my whole mood 🌸">
+          <span class="reason-icon">🌸</span>
+          <div class="reason-text">Tap to reveal #1</div>
+        </div>
+        <div class="reason-pill" data-reveal="Your cute 'Baby Don' attitude that makes you one of a kind 👑">
+          <span class="reason-icon">👑</span>
+          <div class="reason-text">Tap to reveal #2</div>
+        </div>
+        <div class="reason-pill" data-reveal="How effortless and peaceful every moment feels with you 🦋">
+          <span class="reason-icon">🦋</span>
+          <div class="reason-text">Tap to reveal #3</div>
+        </div>
+        <div class="reason-pill" data-reveal="Your eyes, your warmth, and the magic you bring into my life ✨">
+          <span class="reason-icon">✨</span>
+          <div class="reason-text">Tap to reveal #4</div>
+        </div>
+      </div>
+
+      <!-- Full 8-Photo Scrapbook Gallery -->
+      <div class="section-header">
+        <span>Scrapbook of Smiles</span>
+        <h3>8 Frames of Pure Magic</h3>
+        <p>Tap any Polaroid to view it up close, or use ↻ if you want to rotate a frame</p>
+      </div>
+
+      <div class="gallery-toolbar">
+        <button type="button" class="pill-btn active" data-filter="all">All 8 Memories (8)</button>
+        <button type="button" class="pill-btn" data-filter="her">Her Cutest Looks (5)</button>
+        <button type="button" class="pill-btn" data-filter="us">Us Together (3)</button>
+      </div>
+
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+
+      <div class="hearts">♡ ✦ ♡ ✦ ♡</div>
+
+      <div class="action-row">
+        <button class="btn-primary" id="showerLoveBtn" type="button" style="width:auto; margin-top:0;">Shower more birthday love 🎉</button>
+        <button class="btn-secondary" id="again" type="button">Edit name or date</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Photo Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo memory viewer">
+    <div class="lightbox-box">
+      <button class="lb-close" id="lbClose" type="button" aria-label="Close photo">×</button>
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="Memory closeup">
+      </div>
+      <div class="lightbox-caption" id="lbCaption"></div>
+      <div class="lightbox-sub" id="lbSub"></div>
+      <div class="lightbox-controls">
+        <button class="lb-btn" id="lbPrev" type="button">← Prev</button>
+        <button class="lb-btn" id="lbRotate" type="button">↻ Rotate 90°</button>
+        <button class="lb-btn" id="lbNext" type="button">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Photo dataset using exact uploaded filenames & smart initial orientation
+    // Photos 9011, 9012, 9015, 9017, 9018 are sideways in raw EXIF/pixels so -90deg aligns them upright.
+    const photos = [
+      {
+        src: '9011.jpg',
+        caption: 'Soft pink sweater & sweetest smile',
+        tag: 'Cutie Pie',
+        category: 'her',
+        rotation: -90
+      },
+      {
+        src: '9012.jpg',
+        caption: 'Graceful in white ✨',
+        tag: 'Elegance',
+        category: 'her',
+        rotation: -90
+      },
+      {
+        src: '9013.jpg',
+        caption: 'Double the cuteness',
+        tag: 'Playful Vibes',
+        category: 'her',
+        rotation: 0
+      },
+      {
+        src: '9014.jpg',
+        caption: 'Flower & glasses aesthetic 🌸',
+        tag: 'Main Character',
+        category: 'her',
+        rotation: 0
+      },
+      {
+        src: '9015.jpg',
+        caption: 'Headphones on, world off 🎧',
+        tag: 'Late Night Mood',
+        category: 'her',
+        rotation: -90
+      },
+      {
+        src: '9016.jpg',
+        caption: 'Our eyes side by side 💗',
+        tag: 'Soul Connection',
+        category: 'us',
+        rotation: 0
+      },
+      {
+        src: '9017.jpg',
+        caption: 'Warmest hug in the world',
+        tag: 'Comfort Zone',
+        category: 'us',
+        rotation: -90
+      },
+      {
+        src: '9018.jpg',
+        caption: 'Butterflies whenever I am with you 🦋',
+        tag: 'Us Forever',
+        category: 'us',
+        rotation: -90
+      }
+    ];
+
+    const form = document.getElementById('birthdayForm');
+    const formView = document.getElementById('formView');
+    const surprise = document.getElementById('surprise');
+    const nameInput = document.getElementById('personName');
+    const birthdayInput = document.getElementById('birthday');
+    const polaroidGrid = document.getElementById('polaroidGrid');
+
+    // Set default date to today
+    birthdayInput.value = new Date().toISOString().slice(0, 10);
+
+    // Spawn subtle floating background petals
+    function initAmbientFloaters() {
+      const icons = ['🌸', '💗', '✨', '🦋'];
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('span');
+        el.className = 'ambient-float';
+        el.textContent = icons[i % icons.length];
+        el.style.left = (Math.random() * 96) + 'vw';
+        el.style.fontSize = (14 + Math.random() * 12) + 'px';
+        el.style.animationDuration = (12 + Math.random() * 14) + 's';
+        el.style.animationDelay = (-Math.random() * 15) + 's';
+        document.body.appendChild(el);
+      }
+    }
+    initAmbientFloaters();
+
+    // Confetti Celebration Burst
+    function celebrate(count = 42) {
+      const symbols = ['💗', '✨', '🌸', '💕', '⭐', '🎀', '🦋', '🎂'];
+      for (let i = 0; i < count; i++) {
+        const bit = document.createElement('span');
+        bit.className = 'confetti';
+        bit.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        bit.style.left = Math.random() * 100 + 'vw';
+        bit.style.animationDuration = (2.8 + Math.random() * 3.2) + 's';
+        bit.style.animationDelay = (Math.random() * 1.1) + 's';
+        bit.style.fontSize = (14 + Math.random() * 16) + 'px';
+        document.body.appendChild(bit);
+        setTimeout(() => bit.remove(), 7000);
+      }
+    }
+
+    // Helper to compute transform style for rotated images inside square frames
+    function getImageTransform(deg) {
+      const normalized = ((deg % 360) + 360) % 360;
+      const scale = (normalized === 90 || normalized === 270) ? 1.24 : 1;
+      return `rotate(${deg}deg) scale(${scale})`;
+    }
+
+    // Render Polaroid Scrapbook Grid
+    let currentFilter = 'all';
+
+    function renderGallery(filter = 'all') {
+      currentFilter = filter;
+      polaroidGrid.innerHTML = '';
+
+      photos.forEach((photo, index) => {
+        if (filter !== 'all' && photo.category !== filter) return;
+
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+        card.innerHTML = `
+          <div class="washi-tape"></div>
+          <div class="polaroid-frame">
+            <img src="${photo.src}" alt="${escapeHtml(photo.caption)}" style="transform: ${getImageTransform(photo.rotation)};">
+            <button type="button" class="rotate-mini-btn" title="Rotate photo" aria-label="Rotate photo">↻</button>
+          </div>
+          <div class="polaroid-meta">
+            <p class="polaroid-caption">${escapeHtml(photo.caption)}</p>
+            <span class="polaroid-tag">${escapeHtml(photo.tag)}</span>
+          </div>
+        `;
+
+        // Open lightbox on card click
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.rotate-mini-btn')) return;
+          openLightbox(index);
+        });
+
+        // Quick 90-degree rotate button right on the Polaroid
+        const rotBtn = card.querySelector('.rotate-mini-btn');
+        rotBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          photo.rotation += 90;
+          const img = card.querySelector('img');
+          img.style.transform = getImageTransform(photo.rotation);
+        });
+
+        polaroidGrid.appendChild(card);
+      });
+    }
+
+    // Filter Pill Buttons
+    document.querySelectorAll('.pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderGallery(btn.dataset.filter);
+      });
+    });
+
+    // Spotlight Banner Clicks -> Open Lightbox
+    document.querySelectorAll('.spot-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const idx = Number(card.dataset.photoIndex);
+        openLightbox(idx);
+      });
+    });
+
+    // Interactive Birthday Cake Candle Blow-Out
+    const cakeStage = document.getElementById('cakeStage');
+    const candleFlame = document.getElementById('candleFlame');
+    const candleSmoke = document.getElementById('candleSmoke');
+    const candlePrompt = document.getElementById('candlePrompt');
+    let candleBlown = false;
+
+    function toggleCandle() {
+      if (!candleBlown) {
+        candleBlown = true;
+        candleFlame.classList.add('blown-out');
+        candleSmoke.classList.remove('active');
+        void candleSmoke.offsetWidth; // trigger reflow
+        candleSmoke.classList.add('active');
+        candlePrompt.innerHTML = 'Yay! May every single wish you made come true, Baby Don! 💗 (Tap again to relight)';
+        celebrate(55);
+      } else {
+        candleBlown = false;
+        candleFlame.classList.remove('blown-out');
+        candlePrompt.textContent = 'Close your eyes, make a wish & tap the candle to blow it out ✨';
+      }
+    }
+
+    cakeStage.addEventListener('click', toggleCandle);
+    cakeStage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCandle();
+      }
+    });
+
+    // Interactive Reason Pills
+    document.querySelectorAll('.reason-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        if (!pill.classList.contains('revealed')) {
+          pill.classList.add('revealed');
+          pill.querySelector('.reason-text').textContent = pill.dataset.reveal;
+          celebrate(12);
+        }
+      });
+    });
+
+    // Lightbox Modal Logic
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    const lbSub = document.getElementById('lbSub');
+    let activePhotoIdx = 0;
+
+    function updateLightbox() {
+      const item = photos[activePhotoIdx];
+      lbImg.src = item.src;
+      lbImg.style.transform = `rotate(${item.rotation}deg)`;
+      lbCaption.textContent = item.caption;
+      lbSub.textContent = `${item.tag} • Memory ${activePhotoIdx + 1} of ${photos.length}`;
+    }
+
+    function openLightbox(index) {
+      activePhotoIdx = index;
+      updateLightbox();
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.getElementById('lbPrev').addEventListener('click', () => {
+      activePhotoIdx = (activePhotoIdx - 1 + photos.length) % photos.length;
+      updateLightbox();
+    });
+
+    document.getElementById('lbNext').addEventListener('click', () => {
+      activePhotoIdx = (activePhotoIdx + 1) % photos.length;
+      updateLightbox();
+    });
+
+    document.getElementById('lbRotate').addEventListener('click', () => {
+      photos[activePhotoIdx].rotation += 90;
+      updateLightbox();
+      renderGallery(currentFilter);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') {
+        activePhotoIdx = (activePhotoIdx - 1 + photos.length) % photos.length;
+        updateLightbox();
+      }
+      if (e.key === 'ArrowRight') {
+        activePhotoIdx = (activePhotoIdx + 1) % photos.length;
+        updateLightbox();
+      }
+    });
+
+    // Form Submission -> Reveal Birthday Experience
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = nameInput.value.trim() || 'Sakshi';
+      const birthday = new Date(birthdayInput.value + 'T12:00:00');
+      const formatted = birthday.toLocaleDateString(undefined, {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      document.getElementById('shownName').textContent = name;
+      document.getElementById('dateNote').textContent = 'A special day to celebrate you • ' + formatted;
+
+      document.getElementById('wishText').innerHTML =
+        `Happy birthday to you, <strong>${escapeHtml(name)}</strong>! May this birthday be the happiest one of your life. Main dil se chahta hoon ki tu hamesha khush rahe, hasti rahe, aur yun hi meri life mein apni jagah banaye rakhe. Meri zindagi mein aane ke liye thank you — shayad main kabhi words mein explain na kar paun ki tu mere liye kitni special hai. Tu itni achhi hai ki main bata bhi nahi sakta. I hope this new year of your life brings you endless happiness, beautiful memories, success, and everything your heart wishes for. Hamesha apni smile aise hi banaye rakhna, <strong>Baby Don</strong>. You deserve all the love and happiness in the world. Happiest Birthday, <strong>${escapeHtml(name)}</strong>! 💗`;
+
+      renderGallery('all');
+      formView.style.display = 'none';
+      surprise.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      celebrate(45);
+    });
+
+    document.getElementById('showerLoveBtn').addEventListener('click', () => celebrate(50));
+
+    document.getElementById('again').addEventListener('click', () => {
+      surprise.style.display = 'none';
+      formView.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+    }
+  </script>
+</body>
+</html>
